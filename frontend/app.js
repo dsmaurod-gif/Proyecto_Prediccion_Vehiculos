@@ -2,7 +2,7 @@
 // corriendo en la máquina local. Cuando el backend esté desplegado en
 // Render, reemplaza este valor por la URL pública, por ejemplo:
 // const API_URL = "https://NOMBRE-DEL-SERVICIO.onrender.com";
-const API_URL = "https://proyecto-prediccion-vehiculos.onrender.com";
+const API_URL = "http://127.0.0.1:8000";
 
 const TIMEOUT_MS = 15000;
 
