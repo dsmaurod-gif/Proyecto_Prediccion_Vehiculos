@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Estimador de Precio de Vehículos</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="page">
+    <div class="card">
+      <header class="card-header">
+        <h1>Estimador de Precio de Vehículos</h1>
+        <p>Ingresa las características del vehículo para obtener una estimación de su valor de mercado.</p>
+      </header>
+
+      <form id="form-vehiculo" class="form-grid" novalidate>
+        <div class="field">
+          <label for="marca">Marca</label>
+          <select id="marca" name="marca" required>
+            <option value="" disabled selected>Selecciona una marca</option>
+            <option value="Ambassador">Ambassador</option>
+            <option value="Audi">Audi</option>
+            <option value="BMW">BMW</option>
+            <option value="Chevrolet">Chevrolet</option>
+            <option value="Daewoo">Daewoo</option>
+            <option value="Datsun">Datsun</option>
+            <option value="Fiat">Fiat</option>
+            <option value="Force">Force</option>
+            <option value="Ford">Ford</option>
+            <option value="Honda">Honda</option>
+            <option value="Hyundai">Hyundai</option>
+            <option value="Isuzu">Isuzu</option>
+            <option value="Jaguar">Jaguar</option>
+            <option value="Jeep">Jeep</option>
+            <option value="Kia">Kia</option>
+            <option value="Land">Land</option>
+            <option value="MG">MG</option>
+            <option value="Mahindra">Mahindra</option>
+            <option value="Maruti">Maruti</option>
+            <option value="Mercedes-Benz">Mercedes-Benz</option>
+            <option value="Mitsubishi">Mitsubishi</option>
+            <option value="Nissan">Nissan</option>
+            <option value="OpelCorsa">OpelCorsa</option>
+            <option value="Renault">Renault</option>
+            <option value="Skoda">Skoda</option>
+            <option value="Tata">Tata</option>
+            <option value="Toyota">Toyota</option>
+            <option value="Volkswagen">Volkswagen</option>
+            <option value="Volvo">Volvo</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="anio">Año de fabricación</label>
+          <input
+            type="number"
+            id="anio"
+            name="anio"
+            min="1900"
+            max="2030"
+            step="1"
+            placeholder="Ej: 2018"
+            required
+          />
+        </div>
+
+        <div class="field">
+          <label for="kilometraje">Kilometraje</label>
+          <input
+            type="number"
+            id="kilometraje"
+            name="kilometraje"
+            min="0"
+            step="1"
+            placeholder="Ej: 50000"
+            required
+          />
+        </div>
+
+        <div class="field">
+          <label for="combustible">Tipo de combustible</label>
+          <select id="combustible" name="combustible" required>
+            <option value="" disabled selected>Selecciona un tipo</option>
+            <option value="Petrol">Gasolina</option>
+            <option value="Diesel">Diésel</option>
+            <option value="CNG">GNC (Gas Natural Comprimido)</option>
+            <option value="LPG">GLP (Gas Licuado de Petróleo)</option>
+            <option value="Electric">Eléctrico</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="tipo_vendedor">Tipo de vendedor</label>
+          <select id="tipo_vendedor" name="tipo_vendedor" required>
+            <option value="" disabled selected>Selecciona una opción</option>
+            <option value="Individual">Particular</option>
+            <option value="Dealer">Concesionario</option>
+            <option value="Trustmark Dealer">Concesionario certificado</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="transmision">Transmisión</label>
+          <select id="transmision" name="transmision" required>
+            <option value="" disabled selected>Selecciona una opción</option>
+            <option value="Manual">Manual</option>
+            <option value="Automatic">Automática</option>
+          </select>
+        </div>
+
+        <div class="field field-full">
+          <label for="propietario">Condición del propietario</label>
+          <select id="propietario" name="propietario" required>
+            <option value="" disabled selected>Selecciona una opción</option>
+            <option value="First Owner">Primer propietario</option>
+            <option value="Second Owner">Segundo propietario</option>
+            <option value="Third Owner">Tercer propietario</option>
+            <option value="Fourth & Above Owner">Cuarto propietario o más</option>
+            <option value="Test Drive Car">Vehículo de prueba (Test Drive)</option>
+          </select>
+        </div>
+
+        <div class="field field-full">
+          <button type="submit" id="btn-estimar">Estimar precio</button>
+        </div>
+      </form>
+
+      <div id="estado-carga" class="estado estado-carga" hidden>
+        Calculando estimación...
+      </div>
+
+      <div id="estado-error" class="estado estado-error" role="alert" hidden></div>
+
+      <div id="resultado" class="resultado" hidden>
+        <span class="resultado-label">Precio estimado</span>
+        <span id="resultado-valor" class="resultado-valor"></span>
+      </div>
+    </div>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
